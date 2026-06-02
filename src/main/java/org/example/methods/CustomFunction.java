@@ -18,8 +18,8 @@ public class CustomFunction {
 
     public static void generateCustomDataCsv(
             String filePath,
-            double k,
-            double n,
+            double w,
+            double b,
             double noiseLevel
     ) throws IOException {
         Random random = new Random(42);
@@ -30,7 +30,7 @@ public class CustomFunction {
             for (int i = 0; i < DATA_SIZE; i++) {
                 double x = i * 0.1;
                 double noise = random.nextGaussian() * noiseLevel;
-                double y = k * x + n + noise;
+                double y = w * x + b + noise;
 
                 writer.write(x + "," + y + "\n");
             }
@@ -47,16 +47,16 @@ public class CustomFunction {
         };
 
         try (FileWriter writer = new FileWriter(outputPath)) {
-            writer.write("k,n,noise,mse,r2,prediction_x12\n");
+            writer.write("w,b,noise,mse,r2,prediction_x12\n");
 
             for (int i = 0; i < experiments.length; i++) {
-                double k = experiments[i][0];
-                double n = experiments[i][1];
+                double w = experiments[i][0];
+                double b = experiments[i][1];
                 double noise = experiments[i][2];
 
                 String dataPath = "output/custom_data_" + (i + 1) + ".csv";
 
-                generateCustomDataCsv(dataPath, k, n, noise);
+                generateCustomDataCsv(dataPath, w, b, noise);
 
                 DataSet trainingSet = DataSets.readCsv(dataPath, 1, 1, true, ",");
 
@@ -79,10 +79,10 @@ public class CustomFunction {
                 double r2 = LossCurve.calculateR2FromDataFile(model, dataPath);
                 float predictionFor12 = Predictions.predict(model, 12.0f);
 
-                writer.write(k + "," + n + "," + noise + "," + mse + "," + r2 + "," + predictionFor12 + "\n");
+                writer.write(w + "," + b + "," + noise + "," + mse + "," + r2 + "," + predictionFor12 + "\n");
 
-                System.out.println("k: " + k
-                        + " | n: " + n
+                System.out.println("w: " + w
+                        + " | b: " + b
                         + " | noise: " + noise
                         + " | MSE: " + mse
                         + " | R2: " + r2

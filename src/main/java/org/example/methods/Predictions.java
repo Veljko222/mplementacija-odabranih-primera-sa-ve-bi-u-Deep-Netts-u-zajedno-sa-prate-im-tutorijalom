@@ -4,8 +4,11 @@ import deepnetts.net.FeedForwardNetwork;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.Random;
 
+import static java.nio.file.Files.readAllLines;
 import static org.example.LinearRegressionDeepNetts.*;
 
 public class Predictions {
@@ -34,7 +37,7 @@ public class Predictions {
     }
 
     public static double calculateMSEFromPredictions(String filePath) throws IOException {
-        java.util.List<String> lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(filePath));
+        List<String> lines = readAllLines(Path.of(filePath));
 
         double sumSquaredError = 0.0;
         int count = 0;
@@ -54,7 +57,7 @@ public class Predictions {
     }
 
     public static double calculateR2FromPredictions(String filePath) throws IOException {
-        java.util.List<String> lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(filePath));
+        List<String> lines = readAllLines(Path.of(filePath));
 
         double sumY = 0.0;
         int count = 0;

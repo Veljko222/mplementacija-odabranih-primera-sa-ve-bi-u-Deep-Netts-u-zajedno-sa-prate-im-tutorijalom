@@ -10,14 +10,16 @@ import deepnetts.net.train.opt.OptimizerType;
 import javax.visrec.ml.data.DataSet;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrainTest {
 
     public static void runTrainTestExperiment(String dataPath, String resultsOutputPath, String testPredictionsOutputPath) throws IOException {
-        java.util.List<String> allLines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(dataPath));
+        List<String> allLines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(dataPath));
 
-        java.util.List<String> trainLines = new java.util.ArrayList<>();
-        java.util.List<String> testLines = new java.util.ArrayList<>();
+        List<String> trainLines = new ArrayList<>();
+        List<String> testLines = new ArrayList<>();
 
         trainLines.add("x,y");
         testLines.add("x,y");
@@ -86,7 +88,7 @@ public class TrainTest {
 
     public static double calculateMSEFromLines(
             FeedForwardNetwork model,
-            java.util.List<String> lines
+            List<String> lines
     ) {
         double sumSquaredError = 0.0;
         int count = 0;
@@ -108,7 +110,7 @@ public class TrainTest {
 
     public static double calculateR2FromLines(
             FeedForwardNetwork model,
-            java.util.List<String> lines
+            List<String> lines
     ) {
         double sumY = 0.0;
         int count = 0;
